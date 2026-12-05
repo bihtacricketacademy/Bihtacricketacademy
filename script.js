@@ -72,7 +72,7 @@ const lb = $("#lb"); let cur = 0;
 const visible = () => [...document.querySelectorAll("#galGrid button:not([hidden])")].map(b => +b.dataset.i);
 function show(i) { const p = CONFIG.photos[i]; cur = i; $("#lbImg").src = p.src; $("#lbImg").alt = p.cap; $("#lbCap").textContent = p.cap; }
 function step(d) { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); }
-$("#galGrid").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+$("#galGrid").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); lb.showModal(); $("#lbPrev").classList.remove("hide"); $("#lbNext").classList.remove("hide"); });
 $("#lbPrev").onclick = () => step(-1); $("#lbNext").onclick = () => step(1); $("#lbClose").onclick = () => lb.close();
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
@@ -146,3 +146,21 @@ form.addEventListener("submit", e => {
   form.hidden = true; $("#done").hidden = false; $("#formPanel").classList.add("ok"); $("#done").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
 });
 $("#again").onclick = () => { $("#done").hidden = true; form.hidden = false; $("#formPanel").classList.remove("ok"); };
+
+/* Banner viewer */
+$("#bannerBtn").onclick = () => { $("#lbImg").src = "assets/img/banner.webp"; $("#lbImg").alt = "Bihta Cricket Academy admission open banner"; $("#lbCap").textContent = "Admission open"; $("#lbPrev").classList.add("hide"); $("#lbNext").classList.add("hide"); lb.showModal(); };
+
+/* 3D tilt (mouse only, off for reduced motion) */
+if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  let cur = null;
+  const clear = t => { if (t) ["--rx", "--ry", "--gx", "--gy"].forEach(v => t.style.removeProperty(v)); };
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest(".card,.media,.banner,.tiltbox");
+    if (t !== cur) { clear(cur); cur = t; }
+    if (!t) return;
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    t.style.setProperty("--rx", ((.5 - y) * 12).toFixed(1) + "deg"); t.style.setProperty("--ry", ((x - .5) * 14).toFixed(1) + "deg");
+    t.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); t.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+  });
+  document.addEventListener("pointerleave", () => { clear(cur); cur = null; });
+}
