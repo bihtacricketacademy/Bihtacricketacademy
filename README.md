@@ -1,40 +1,26 @@
-# Bihta Cricket Academy Website
+# Bihta Cricket Academy – Website V2.0
 
-A responsive, premium-style static website for **Bihta Cricket Academy**, Dumri Road, Bihta, Patna, Bihar.
+Static HTML/CSS/JS site. No build step. Works on GitHub Pages.
 
-## Included
-- Responsive home page and mobile navigation
-- Academy introduction and coaching programs
-- Facilities / academy highlights
-- Photo gallery (sample online photos)
-- Admission enquiry form that prepares a WhatsApp message
-- Phone, WhatsApp, address and map links
-- Social profile links (replace with official URLs)
-- SEO description and favicon-free custom SVG-style logo mark
+## Deploy
+Upload all files to the root of your GitHub Pages repository (replace the old files) and commit.
 
-## Publish with GitHub Pages
-1. Create a new public repository on GitHub, for example `bihta-cricket-academy`.
-2. Extract this ZIP file.
-3. Upload **all files and folders inside** `bihta-cricket-academy` to the repository root (the `index.html` file must be at the root).
-4. Open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch `main` and folder `/ (root)`, then click **Save**.
-7. Wait for GitHub Pages to publish. Your website URL will appear in the Pages section.
+## IMPORTANT: replace the placeholder logo
+`assets/logo.png` is a placeholder (monogram "BCA"). Overwrite it with your official Eagle Academy logo, keeping the name `logo.png` (square PNG, 512x512 recommended). It is used in the header, footer and admission section.
+Also replace the favicons with versions made from your logo: `assets/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, and `assets/og-image.jpg` (1200x630, shown when the link is shared).
 
-## Important edits before launch
-- Replace sample gallery photos with original academy photos. Search for `images.unsplash.com` in `index.html` and `styles.css` to replace image URLs.
-- Replace the generic Instagram, Facebook and YouTube links in `index.html` with the academy's official profile URLs.
-- Admission form currently opens WhatsApp to **+91 70502 12100** with the filled details. The visitor must press Send in WhatsApp. This static version does not store submissions in a database.
-- Update the contact numbers or address in `index.html` if they change.
+## Edit content
+Open `script.js` and change the `CONFIG` block at the top:
+- `whatsapp`: number that receives admission enquiries
+- `social`: paste official Instagram, Facebook and YouTube URLs (blank = "coming soon", not linked)
+- `programs`, `players`, `results`, `tournaments`: all sample placeholders, replace with real data
+- `photos`: put your photos in `assets/img/` and update `src`
+- `videos`: paste YouTube video IDs
 
-## Files
-- `index.html` — website structure and content
-- `styles.css` — design, responsive layout and styling
-- `script.js` — mobile menu and admission form behaviour
+The numbers on the scoreboard strip are set with `data-count` in `index.html`. The facilities and training text should be edited to match what the academy actually offers.
 
+## Admission form
+Validates all fields, creates a reference number and opens a prefilled WhatsApp message. No data is stored anywhere, and the page says so. Photos cannot be attached through WhatsApp links.
 
-## Latest update: official logo + animations
-- Added your uploaded Bihta Cricket Academy crest as the header/footer logo and browser icon.
-- Added animated cricket ball delivery, stumps impact, scrolling skill ticker and player journey cards.
-- Added social-share preview metadata and a floating back-to-top control.
-- The animation is decorative website animation, not a live score feed.
+## Accessibility
+Skip link, keyboard focus styles, labelled form errors, and `prefers-reduced-motion` support.
