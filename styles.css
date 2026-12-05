@@ -14,3 +14,60 @@
 @media(max-width:900px){.nav{gap:13px}.nav a{font-size:10px}.nav .nav-cta{padding:12px}.about-grid,.feature-grid,.admission-grid,.contact-grid{gap:45px}.hero-stamp{right:4%}}
 @media(max-width:700px){.container{width:min(100% - 34px,560px)}.topline{font-size:8px}.header{height:70px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#07172c;padding:20px 25px 25px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:13px 0;font-size:12px;border-bottom:1px solid var(--line)}.nav .nav-cta{text-align:center;margin-top:12px;padding:14px}.hero{min-height:620px}.hero-bg{background-position:58% center}.hero-content{padding:75px 0 65px}.hero h1{font-size:68px}.hero-lead{font-size:18px}.hero-copy{font-size:12px;max-width:330px}.hero-stamp{right:18px;bottom:20px;transform:scale(.8) rotate(-7deg);transform-origin:right bottom}.hero-foot{margin-top:48px;font-size:8px}.quick-grid{grid-template-columns:1fr 1fr}.quick-grid div{padding:16px 10px}.quick-grid div:nth-child(3){border-left:1px solid #ffffff42}.quick-grid span{font-size:10px}.section{padding:75px 0}.about-grid,.feature-grid,.admission-grid,.contact-grid{grid-template-columns:1fr;gap:45px}.about-visual{height:360px}.about-copy h2,.section-head h2,.contact-section h2{font-size:62px}.section-head{display:block}.section-head>p{margin-top:20px}.program-grid{grid-template-columns:1fr 1fr}.program-card{min-height:210px;padding:20px}.program-card h3{font-size:20px}.program-card p{font-size:11px}.feature-band{padding:75px 0}.feature-grid h2{font-size:65px}.gallery-grid{grid-template-columns:1fr 1fr;gap:10px}.gallery-item,.gallery-item.tall{height:220px;grid-row:auto}.gallery-item.tall{grid-column:span 2;height:270px}.admission-section{padding:75px 0}.admission-form{padding:23px 18px}.form-row{gap:9px}.form-row label{min-width:0}.contact-details{gap:18px}.footer-top{flex-wrap:wrap;gap:15px}.footer-top p{order:3;width:100%;margin:0}.footer-bottom{flex-wrap:wrap;gap:12px;font-size:8px}.footer-bottom span:nth-child(2){display:none}}
 @media(max-width:390px){.program-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.hero h1{font-size:60px}.contact-details{grid-template-columns:1fr}}
+
+
+/* Official crest logo */
+.brand-mark{width:54px;height:54px;overflow:hidden;border-radius:50%;background:#07172c;border:1px solid #f36b32;box-shadow:0 0 18px #f36b3233}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.footer-brand .brand-mark{width:48px;height:48px}
+.nav .nav-cta{box-shadow:0 8px 24px #f36b3233;transition:transform .2s,box-shadow .2s}
+.nav .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px #f36b3255}
+
+/* Animated cricket experience */
+.cricket-motion{background:#f36b32;color:#fff;overflow:hidden}
+.motion-track{display:flex;gap:45px;white-space:nowrap;padding:13px 0;border-bottom:1px solid #ffffff44;animation:marquee 24s linear infinite;width:max-content}
+.motion-track span{font:700 12px "Barlow Condensed";letter-spacing:2px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.motion-scene{min-height:260px;background:radial-gradient(circle at 75% 45%,#183a5b 0,#0b2039 40%,#07172c 80%);position:relative;display:flex;align-items:center;justify-content:space-between;padding:45px max(calc((100vw - 1160px)/2),24px);overflow:hidden}
+.motion-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 0 45%,#ffffff08 45.2% 45.5%,transparent 45.7% 100%),repeating-linear-gradient(90deg,transparent 0 79px,#ffffff08 80px);pointer-events:none}
+.motion-copy{position:relative;z-index:2}
+.motion-copy small{font-size:9px;letter-spacing:2.5px;color:#b7c4d2}
+.motion-copy strong{display:block;font:900 clamp(36px,5vw,58px)/.9 "Barlow Condensed";margin-top:15px}
+.motion-copy em{font-style:normal;color:#f36b32}
+.animated-pitch{position:relative;width:45%;height:150px;border-bottom:2px solid #8aa0b7;background:linear-gradient(transparent 95%,#f36b3244 95%);perspective:400px}
+.pitch-line{position:absolute;left:4%;right:4%;bottom:0;height:100%;border-left:2px dashed #ffffff44;border-right:2px dashed #ffffff44;transform:skewX(-10deg)}
+.stumps{position:absolute;right:16%;bottom:0;width:42px;height:88px;display:flex;gap:5px;align-items:flex-end;transform-origin:bottom center;animation:stump-hit 3.8s ease-in-out infinite}
+.stumps i{height:82px;width:6px;background:linear-gradient(90deg,#eee,#fff,#b8c4d1);border-radius:3px;box-shadow:0 0 10px #fff7}
+.stumps b{position:absolute;top:0;left:-2px;width:38px;height:5px;background:#fff;border-radius:4px}
+.cricket-ball{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ff9a83,#df1f25 48%,#730d18);border:1px solid #ffb5a4;box-shadow:0 0 18px #ff3d35;left:4%;bottom:95px;animation:ball-delivery 3.8s cubic-bezier(.35,.05,.7,.95) infinite}
+.cricket-ball:after{content:"";position:absolute;width:2px;height:15px;background:#fff8;left:9px;top:2px;transform:rotate(35deg)}
+.ball-trail{position:absolute;left:0;bottom:101px;width:30%;height:2px;background:linear-gradient(90deg,transparent,#f36b32);transform-origin:left;animation:trail 3.8s ease-in-out infinite}
+.impact-burst{position:absolute;right:11%;bottom:55px;color:#ffb34b;font-size:40px;opacity:0;animation:burst 3.8s ease infinite}
+@keyframes ball-delivery{0%,8%{left:4%;bottom:100px;transform:scale(.8) rotate(0)}65%{left:78%;bottom:12px;transform:scale(1.1) rotate(500deg)}75%,100%{left:78%;bottom:12px;opacity:0;transform:scale(.3) rotate(600deg)}}
+@keyframes trail{0%,8%{width:2%;opacity:0}50%{width:55%;opacity:1}68%,100%{width:70%;opacity:0}}
+@keyframes stump-hit{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(18deg)}76%{transform:rotate(-10deg)}84%{transform:rotate(5deg)}92%{transform:rotate(0)}}
+@keyframes burst{0%,62%,100%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.3)}85%{opacity:0;transform:scale(2)}}
+.motion-caption{position:absolute;right:24px;bottom:18px;color:#93a4b7;font-size:8px;letter-spacing:2px}
+.journey-section{padding:100px 0;background:#0d2340;color:#fff;overflow:hidden}
+.journey-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.journey-inner h2{font:900 clamp(46px,6vw,72px)/.9 "Barlow Condensed";margin:22px 0}
+.journey-inner h2 em{color:#f36b32;font-style:normal}
+.journey-inner p{max-width:390px;color:#b5c1ce;font-size:13px;line-height:1.8;margin-bottom:25px}
+.journey-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.journey-card{min-height:170px;padding:20px 14px;background:#142f4e;border:1px solid #ffffff18;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s}
+.journey-card:hover{transform:translateY(-8px);border-color:#f36b32}
+.journey-card b{font:700 24px "Barlow Condensed";color:#f36b32}
+.journey-card strong{font:800 22px "Barlow Condensed"}
+.journey-card small{font-size:9px;color:#aebdcd}
+.back-top{position:fixed;right:18px;bottom:18px;z-index:40;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f36b32;color:#fff;font-size:21px;box-shadow:0 5px 20px #0004;opacity:.9;transition:transform .2s}
+.back-top:hover{transform:translateY(-4px)}
+@media(max-width:700px){
+ .brand-mark{width:46px;height:46px}.motion-scene{min-height:310px;display:block;padding:35px 20px}
+ .animated-pitch{width:100%;height:120px;margin-top:22px}
+ .journey-inner{grid-template-columns:1fr;gap:35px}.journey-section{padding:75px 0}
+ .journey-cards{gap:7px}.journey-card{min-height:140px;padding:13px 10px}
+ .motion-caption{bottom:9px;right:15px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+}

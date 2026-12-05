@@ -31,3 +31,10 @@ A responsive, premium-style static website for **Bihta Cricket Academy**, Dumri 
 - `index.html` — website structure and content
 - `styles.css` — design, responsive layout and styling
 - `script.js` — mobile menu and admission form behaviour
+
+
+## Latest update: official logo + animations
+- Added your uploaded Bihta Cricket Academy crest as the header/footer logo and browser icon.
+- Added animated cricket ball delivery, stumps impact, scrolling skill ticker and player journey cards.
+- Added social-share preview metadata and a floating back-to-top control.
+- The animation is decorative website animation, not a live score feed.
